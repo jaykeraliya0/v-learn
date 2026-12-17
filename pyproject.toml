@@ -1,0 +1,51 @@
+[project]
+name = "v-learn"
+version = "0.1.0"
+description = "Turn a YouTube video into notes, flashcards, a quiz and timestamped Q&A with LangChain and OpenAI."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "langchain-core>=1.9.5",
+    "langchain-openai>=1.8.11",
+    "numpy>=2.5.5",
+    "openai>=3.74.1",
+    "python-dotenv>=1.2.4",
+    "rank-bm25>=0.2.2",
+    "rich>=15.0.0",
+    "typer>=0.29.5",
+    "youtube-transcript-api>=1.2.6",
+]
+
+[project.scripts]
+v-learn = "v_learn.cli:app"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.14,<0.14"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # import sorting
+    "N",   # pep8 naming
+    "UP",  # modern Python syntax
+    "B",   # common bugs
+    "SIM", # simplifications
+    "RUF", # ruff-specific rules
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
